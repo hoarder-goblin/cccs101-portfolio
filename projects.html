@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Academic projects and computing activities of Cyrus Kurt Philip N Vinas.">
+    <title>Projects | Cyrus Kurt Philip N Vinas</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <nav class="main-nav" aria-label="Main navigation">
+            <a class="site-logo" href="index.html">Cyrus Vinas</a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html" aria-current="page">Projects</a></li>
+                <li><a href="domains.html">Domains</a></li>
+                <li><a href="reflections.html">Reflections</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <div class="container">
+            <section class="hero-section">
+                <h1>My Projects</h1>
+                <p class="subtitle">
+                    My academic activities and learning outputs from Introduction to Computing.
+                </p>
+            </section>
+
+            <section class="project-group">
+                <p class="artifact-meta">PROJECT 01 · COMPUTATIONAL THINKING</p>
+                <h2 class="section-title">Case Problems 1–3</h2>
+                <p>
+                    This collection presents three computing problems that apply
+                    computational thinking, problem decomposition, algorithms,
+                    pseudocode, and flowchart design to practical situations.
+                </p>
+
+                <article class="card" id="water-billing">
+                    <h3>1. Water Consumption Billing System</h3>
+                    <p>
+                        This activity calculates a customer's water bill based
+                        on consumption tiers. It includes a PHP 120.00 base fee,
+                        a 5% senior citizen discount, and a PHP 35.00 environmental
+                        and maintenance surcharge.
+                    </p>
+
+                    <figure>
+                        <img
+                            class="flowchart-preview"
+                            src="assets/images/water-billing-flowchart.png"
+                            alt="Original Water Consumption Billing System flowchart"
+                            loading="lazy"
+                        >
+                        <figcaption>Original flowchart for Case Problem 1.</figcaption>
+                    </figure>
+
+                    <details class="pseudocode">
+                        <summary>View Pseudocode</summary>
+                        <pre><code>ALGORITHM WaterConsumptionBill
+BEGIN
+SET base_fee &lt;- 120.00
+SET surcharge &lt;- 35.00
+
+PROMPT "Enter water consumption in cubic meters:"
+INPUT consumption
+
+PROMPT "Is the account holder a senior citizen? TRUE|FALSE only:"
+INPUT is_senior
+
+IF consumption &lt;= 10 THEN
+  SET volumetric_charge &lt;- 0
+
+ELSE IF consumption &lt;= 20 THEN
+  SET volumetric_charge &lt;- (consumption - 10) * 18.50
+
+ELSE IF consumption &lt;= 35 THEN
+  SET volumetric_charge &lt;- (10 * 18.50) + ((consumption - 20) * 24.00)
+
+ELSE IF consumption &gt; 35 THEN
+  SET volumetric_charge &lt;- (10 * 18.50) + (15 * 24.00) + ((consumption-35) * 32.00)
+
+ENDIF
+
+SET subtotal &lt;- base_fee + volumetric_charge
+
+IF is_senior == TRUE THEN
+  SET discount &lt;- subtotal * 0.05
+ELSE
+  SET discount &lt;- 0.00
+ENDIF
+
+SET final_bill &lt;- ((subtotal - discount) + surcharge)
+
+DISPLAY "Water consumption:", consumption, "m³"
+DISPLAY "Subtotat: PHP", subtotal
+DISPLAY "discount: PHP", discount
+DISPLAY "surcharge: PHP", surcharge
+DISPLAY "Final bill: PHP", final_bill
+
+END</code></pre>
+                    </details>
+                </article>
+
+                <article class="card" id="academic-standing">
+                    <h3>2. Academic Standing Classification System</h3>
+                    <p>
+                        This activity determines a student's academic standing
+                        using the General Weighted Average (GWA), number of
+                        failing grades, and disciplinary violations. It
+                        classifies graduation standing and academic distinctions.
+                    </p>
+
+                    <figure>
+                        <img
+                            class="flowchart-preview"
+                            src="assets/images/academic-standing-flowchart.png"
+                            alt="Original Academic Standing Classification System flowchart"
+                            loading="lazy"
+                        >
+                        <figcaption>Original flowchart for Case Problem 2.</figcaption>
+                    </figure>
+
+                    <details class="pseudocode">
+                        <summary>View Pseudocode</summary>
+                        <pre><code>ALGORITHM AcadsStanding
+BEGIN
+PROMPT "ENTER STUDENT GWA"
+INPUT gwa
+
+PROMPT "ENTER NUMBER OF FAILING GRADES"
+INPUT failing_count
+
+PROMPT "HAS DISCIPLINARY VIOLATION TRUE|FALSE"
+INPUT has_violation
+
+IF gwa &lt; 1.00 OR gwa &gt; 5.00 THEN
+    SET standing &lt;- "INVALID GWA"
+
+ELSE IF gwa &gt; 3.00 OR failing_count &gt; 0 THEN
+    SET standing &lt;- "DISQUALIFIED|NON-GRADUATING"
+
+ELSE IF gwa &gt;= 1.00 AND gwa &lt;= 1.20 THEN
+    IF has_violation == FALSE THEN
+        SET standing &lt;- "SUMMA CUM LAUDE"
+    ELSE
+        SET sstanding &lt;- "REGULAR GRADUATION"
+    ENDIF
+
+ELSE IF gwa &gt;= 1.21 AND gwa &lt;= 1.45 THEN
+    SET standing &lt;- "MAGNA CUM LAUDE"
+ELSE
+    SET standing &lt;- "REGULAR GRADUATION"
+ENDIF
+
+ELSE IF gwa &gt;= 1.46 AND gwa &lt;= 1.75 THEN
+    SET standing &lt;- "CUM LAUDE"
+ELSE
+    SET standing &lt;- "REGULAR GRADUATION"
+ENDIF
+
+ELSE IF gwa &gt;= 1.76 AND gwa &lt;= 2.00 THEN
+    SET standing &lt;- "ACADEMIC DISTINCTION"
+ELSE
+    SET standing &lt;- "REGULAR GRADUATION"
+ENDIF
+
+ELSE IF gwa &gt;= 2.01 AND gwa &lt;= 3.00 THEN
+    SET standing &lt;- "REGULAR GRADUATION"
+
+ELSE
+    SET standing &lt;- "DISQUALIFIED|NON-GRADUATING"
+ENDIF
+
+DISPLAY "Student: ", student_name
+DISPLAY "GWA: ", gwa
+DISPLAY "Academic Standing: ", standing
+END</code></pre>
+                    </details>
+                </article>
+
+                <article class="card" id="flood-alert">
+                    <h3>3. Bicol River Flood Alert System</h3>
+                    <p>
+                        This activity monitors 12 hourly water-level readings.
+                        It tracks the total and peak water levels, calculates
+                        the average, determines flood status, and counts
+                        critical-status hours.
+                    </p>
+
+                    <figure>
+                        <img
+                            class="flowchart-preview"
+                            src="assets/images/flood-alert-flowchart.png"
+                            alt="Original Bicol River Flood Alert System flowchart"
+                            loading="lazy"
+                        >
+                        <figcaption>Original flowchart for Case Problem 3.</figcaption>
+                    </figure>
+
+                    <details class="pseudocode">
+                        <summary>View Pseudocode</summary>
+                        <pre><code>ALGORITHM BicolRiverFloodAlert
+BEGIN
+
+SET total &lt;- 0
+SET peak &lt;- 0
+SET critical_count &lt;- 0
+SET previous_H &lt;- 0
+
+FOR t &lt;- 1 TO 12 STEP 1 DO
+
+    PROMPT "Enter water level for hour ", t, " (meters): "
+    INPUT H
+
+    SET total &lt;- total + H
+
+    IF H &gt; peak THEN
+        SET peak &lt;- H
+    ENDIF
+
+    IF H &lt; 3.0 THEN
+        DISPLAY "STATUS: NORMAL (Green Light)"
+
+    ELSE IF H &lt; 5.0 THEN
+        DISPLAY "STATUS: ALERT (Yellow Light)"
+
+        IF t &gt; 1 THEN
+            SET rise_rate &lt;- H - previous_H
+            DISPLAY "Hourly Rise Rate: ", rise_rate, " m"
+        ENDIF
+
+    ELSE IF H &lt; 7.0 THEN
+        DISPLAY "STATUS: PRE-EVACUATION (Orange Light)"
+        DISPLAY "Sound pulsed warning siren"
+
+    ELSE
+        DISPLAY "STATUS: CRITICAL EVACUATION (Red Light)"
+        DISPLAY "Trigger continuous siren"
+        DISPLAY "Send SMS emergency broadcast"
+
+        SET critical_count &lt;- critical_count + 1
+    ENDIF
+
+    SET previous_H &lt;- H
+
+ENDFOR
+
+SET average &lt;- total / 12
+
+DISPLAY "----- FLOOD MONITORING SUMMARY -----"
+DISPLAY "Peak Water Level: ", peak, " m"
+DISPLAY "Average Water Level: ", average, " m"
+DISPLAY "Critical Status Hours: ", critical_count
+
+END</code></pre>
+                    </details>
+                </article>
+
+                <p>
+                    <a
+                        class="button"
+                        href="assets/documents/CYRUS%20KURT%20PHILIP%20%281%29.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >View Complete Case Problems PDF</a>
+                </p>
+            </section>
+
+            <section class="project-group">
+                <p class="artifact-meta">PROJECT 02 · COMPUTING FOUNDATIONS</p>
+                <h2 class="section-title">
+                    Learning Task 1: Foundations of Computing and Discipline Mapping
+                </h2>
+
+                <article class="card">
+                    <p>
+                        This learning activity explores milestones in computing
+                        history, computer hardware generations, and computing
+                        disciplines.
+                    </p>
+                    <p>
+                        It examines the development of computer technology
+                        and the relationship between computing disciplines
+                        and real-world scenarios.
+                    </p>
+                    <a
+                        class="button"
+                        href="assets/documents/vinas__cyrus%20kurt_learning%20task%201%20%281%29.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >View Learning Task 1 PDF</a>
+                </article>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Cyrus Kurt Philip N Vinas. All rights reserved.</p>
+    </footer>
+</body>
+</html>
