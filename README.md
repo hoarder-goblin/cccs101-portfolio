@@ -8,6 +8,8 @@
 
 **Live site:** https://hoarder-goblin.github.io/cccs101-portfolio/
 
+**YT video:** https://youtu.be/zerktjjByS4
+
 ## Pages
 
 - `index.html`: Home page introducing the portfolio and providing links to the other pages.
